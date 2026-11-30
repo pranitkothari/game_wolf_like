@@ -5,7 +5,7 @@
 // =====================================================================
 const Sound = (() => {
   let ctx = null, master, sfxBus, musicBus, revSend, noiseBuf;
-  let volume = 0.8, musicOn = true, voiceOn = true;
+  let volume = 0.8, musicOn = true;
   const listener = { x: 0, y: 0, a: 0 };
 
   function init() {
@@ -127,6 +127,7 @@ const Sound = (() => {
     step(o) { noise(o, { dur: 0.06, v: 0.08, type: 'lowpass', f: 380 }); },
     levelEnd(o) { [392, 523, 659, 784, 1046].forEach((f, i) => osc(o, { type: 'square', f, t: i * 0.1, dur: 0.4, v: 0.1 })); },
     weaponSwitch(o) { noise(o, { dur: 0.05, v: 0.25, f: 2600 }); osc(o, { type: 'square', f: 500, f2: 800, t: 0.06, dur: 0.05, v: 0.06 }); },
+    wardenVoice(o) { for (let i = 0; i < 7; i++) osc(o, { type: 'square', f: 90 + Math.random() * 160, t: i * 0.07, dur: 0.06, v: 0.12, vib: 40, vibF: 60 }); noise(o, { dur: 0.5, v: 0.1, type: 'bandpass', f: 900, q: 6 }); },
     heartbeat(o) { osc(o, { type: 'sine', f: 60, f2: 40, dur: 0.15, v: 0.5 }); osc(o, { type: 'sine', f: 55, f2: 38, t: 0.2, dur: 0.15, v: 0.35 }); },
   };
 
@@ -212,27 +213,12 @@ const Sound = (() => {
   }
   function stopMusic() { if (timer) clearInterval(timer); timer = null; track = null; trackIdx = -1; }
 
-  // ------------------------------------------------------------ voice
-  function speak(text, who) {
-    if (!voiceOn || !window.speechSynthesis) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      if (who === 'WARDEN') { u.pitch = 0.1; u.rate = 0.82; }
-      else return;
-      u.volume = volume;
-      speechSynthesis.speak(u);
-    } catch (e) { /* speech is optional */ }
-  }
-
   return {
-    init, play, music, stopMusic, speak, listener,
+    init, play, music, stopMusic, listener,
     get ready() { return !!ctx; },
     setVolume(v) { volume = v; if (master) master.gain.value = v; },
     get volume() { return volume; },
     setMusic(on) { musicOn = on; if (musicBus) musicBus.gain.value = on ? 0.32 : 0; },
     get musicOn() { return musicOn; },
-    setVoice(on) { voiceOn = on; if (!on && window.speechSynthesis) speechSynthesis.cancel(); },
-    get voiceOn() { return voiceOn; },
   };
 })();

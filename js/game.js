@@ -95,7 +95,7 @@ function loadLevel(idx, snap) {
     }
     else if (DECOR_CHAR[ch]) {
       const d = DECOR_CHAR[ch];
-      addEnt({ kind: 'decor', x: cx, y: cy, tex: TEX.spr[d.spr], scale: 1, z: 0, block: !!d.block, r: 0.32 });
+      addEnt({ kind: 'decor', model: d.spr, x: cx, y: cy, tex: TEX.spr[d.spr], scale: 1, z: 0, block: !!d.block, r: 0.32 });
       if (d.light) LV.lights.push({ x: cx, y: cy, r: d.light[0], g: d.light[1], b: d.light[2], rad: d.light[3], i: d.light[4] });
     }
     else if (ch === 'x') addEnt({ kind: 'barrel', x: cx, y: cy, tex: TEX.spr.barrel, scale: 1, z: 0, block: true, r: 0.3, hp: 12 });
@@ -173,7 +173,7 @@ function lineOfSight(x0, y0, x1, y1) {
   return true;
 }
 function spawnFx(name, x, y, z, scale = 0.35, fps = 18, bright = true) {
-  addEnt({ kind: 'fx', frames: TEX.spr[name], tex: TEX.spr[name][0], x, y, z, scale, fps, t: 0, bright });
+  addEnt({ kind: 'fx', fxName: name, frames: TEX.spr[name], tex: TEX.spr[name][0], x, y, z, scale, fps, t: 0, bright });
 }
 
 // ========================================================== DOORS & CO
@@ -218,6 +218,7 @@ function startPush(cx, cy) {
   const tex = LV.map[i];
   LV.map[i] = 0; LV.push[i] = 0;
   S.moving = { x: cx, y: cy, sx: cx, sy: cy, dx, dy, steps, prog: 0, tex };
+  Engine.mapChanged();
   S.stats.secrets++;
   Sound.play('pushwall', cx + 0.5, cy + 0.5); Sound.play('secret');
   showMsg('SECRET AREA FOUND!', '#ffd84a');
@@ -504,7 +505,7 @@ function updateBarrel(b, dt) {
   if (!b.exploding) return;
   b.fuse -= dt; if (b.fuse > 0) return;
   b.dead = true;
-  addEnt({ kind: 'decor', x: b.x, y: b.y, tex: TEX.spr.scorch, scale: 1, z: 0 });
+  addEnt({ kind: 'decor', model: 'scorch', x: b.x, y: b.y, tex: TEX.spr.scorch, scale: 1, z: 0 });
   spawnFx('explosion', b.x, b.y, 0.05, 1.3, 14);
   Sound.play('explosion', b.x, b.y);
   S.dlights.push({ x: b.x, y: b.y, r: 1, g: 0.65, b: 0.25, rad: 6, i: 1.6, life: 0.35 });
@@ -704,7 +705,7 @@ const Dialog = {
       el.className = 'show spk-' + spk.split(' ')[0].replace(/[^A-Z]/g, '').toLowerCase();
       $('dlg-spk').textContent = spk; $('dlg-txt').textContent = '';
       if (spk === 'VASQUEZ') Sound.play('radio');
-      if (spk === 'WARDEN') { Sound.play('denied'); Sound.speak(txt, 'WARDEN'); }
+      if (spk === 'WARDEN') Sound.play('wardenVoice');
       if (spk.startsWith('LOG') || spk === 'TERMINAL' || spk === 'SYSTEM') Sound.play('terminal');
       return;
     }
@@ -772,68 +773,49 @@ function updateWorld(dt) {
   if (msgTimer > 0) { msgTimer -= dt; if (msgTimer <= 0) $('msg').classList.remove('show'); }
 }
 
-const wcan = mkCanvas(VW, VH), wctx = wcan.getContext('2d');
+const ovl = $('overlay'), octx = ovl.getContext('2d');
 function draw() {
   if (!LV) return;
-  // camera
   if (S.state !== 'title') { S.cam.x = P.x; S.cam.y = P.y; if (S.state !== 'dying') S.cam.a = P.a; }
   const sh = S.shake;
-  const cam = { x: S.cam.x, y: S.cam.y, a: S.cam.a + (sh ? rand(-sh, sh) * 0.04 : 0) };
-  // sprites + projectile lights
-  S.sprites.length = 0;
-  const projLights = [];
-  for (const e of S.entities) {
-    if (e.kind === 'barrel' && e.dead) continue;
-    if (e.tex) S.sprites.push(e);
-    if (e.kind === 'proj' && projLights.length < 4) projLights.push({ x: e.x, y: e.y, r: e.col[0], g: e.col[1], b: e.col[2], rad: 2.2, i: 0.8 });
-  }
-  const saved = S.dlights; S.dlights = saved.concat(projLights);
-  const view = { cam, camZ: S.camZ, camDY: sh ? rand(-sh, sh) * 6 : 0, sprites: S.sprites, dlights: S.dlights, pulse: S.pulse, emScale: S.emScale, moving: S.moving };
-  const { ctx, W, H } = Engine.render(view);
-  S.dlights = saved;
+  const sw = S.wswitch ? (S.wswitch.t < 0.16 ? S.wswitch.t / 0.16 : 1 - (S.wswitch.t - 0.16) / 0.16) : 0;
+  Engine.markSeen(S.cam.x, S.cam.y, S.cam.a);
+  Engine.render({
+    cam: { x: S.cam.x, y: S.cam.y, a: S.cam.a + (sh ? rand(-sh, sh) * 0.03 : 0) }, camZ: S.camZ, shake: sh, time: S.time,
+    entities: S.entities, moving: S.moving, dlights: S.dlights, pulse: S.pulse, emScale: S.emScale,
+    weapon: (S.state === 'title' || !P || P.hp <= 0) ? null : { name: P.weapon, anim: S.wanim, sw, bob: S.bob },
+  });
+  // 2D overlay effects (full resolution, smooth)
+  const W = ovl.clientWidth, H = ovl.clientHeight;
+  if (ovl.width !== W || ovl.height !== H) { ovl.width = W; ovl.height = H; }
+  octx.clearRect(0, 0, W, H);
   if (S.state === 'title') return;
-
-  // weapon view model
-  if (P.hp > 0) {
-    const w = P.weapon, frames = TEX.view[w];
-    let fi = 0, kick = 0;
-    if (w === 'wrench') fi = S.wanim < 0.1 ? 1 : S.wanim < 0.26 ? 2 : 0;
-    else if (S.wanim < 0.07) { fi = w === 'rifle' ? 1 + (Math.floor(S.time * 30) % 2) : 1; kick = 6; }
-    const sw = S.wswitch ? (S.wswitch.t < 0.16 ? S.wswitch.t / 0.16 : 1 - (S.wswitch.t - 0.16) / 0.16) : 0;
-    const wh = H * 0.62, ww = wh * VW / VH;
-    const bx = Math.sin(S.bob) * 6, by = Math.abs(Math.cos(S.bob)) * 5;
-    // tint by local light
-    const lum = clamp(0.35 + lightLum(P.x, P.y) * 0.7, 0.45, 1.1);
-    wctx.globalCompositeOperation = 'source-over'; wctx.clearRect(0, 0, VW, VH); wctx.drawImage(frames[fi], 0, 0);
-    if (lum < 1 && kick === 0) { wctx.globalCompositeOperation = 'source-atop'; wctx.fillStyle = `rgba(0,0,0,${1 - lum})`; wctx.fillRect(0, 0, VW, VH); }
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(wcan, Math.round(W / 2 - ww / 2 + bx + (w === 'wrench' ? ww * 0.12 : 0)), Math.round(H - wh + by + 8 + kick + sw * wh * 0.8), Math.round(ww), Math.round(wh));
-  }
-  // damage direction arcs
   for (const h of S.hitDirs) {
-    const x = W / 2 + Math.sin(h.a) * W * 0.36, y = H / 2 - Math.cos(h.a) * H * 0.34;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, H * 0.28);
-    g.addColorStop(0, `rgba(255,30,30,${0.55 * h.t})`); g.addColorStop(1, 'rgba(255,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const x = W / 2 + Math.sin(h.a) * W * 0.38, y = H / 2 - Math.cos(h.a) * H * 0.36;
+    const g = octx.createRadialGradient(x, y, 0, x, y, H * 0.35);
+    g.addColorStop(0, `rgba(255,30,30,${0.5 * h.t})`); g.addColorStop(1, 'rgba(255,0,0,0)');
+    octx.fillStyle = g; octx.fillRect(0, 0, W, H);
   }
-  if (S.dmgFlash > 0) { ctx.fillStyle = `rgba(200,0,0,${S.dmgFlash * 0.55})`; ctx.fillRect(0, 0, W, H); }
-  if (S.pickFlash > 0) { ctx.fillStyle = `rgba(255,230,120,${S.pickFlash * 0.4})`; ctx.fillRect(0, 0, W, H); }
-  if (S.state === 'dying') { ctx.fillStyle = `rgba(60,0,0,${Math.min(0.7, S.deathT * 0.4)})`; ctx.fillRect(0, 0, W, H); }
+  if (S.dmgFlash > 0) {
+    const g = octx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.9);
+    g.addColorStop(0, `rgba(200,0,0,${S.dmgFlash * 0.15})`); g.addColorStop(1, `rgba(160,0,0,${S.dmgFlash * 0.7})`);
+    octx.fillStyle = g; octx.fillRect(0, 0, W, H);
+  }
+  if (S.pickFlash > 0) { octx.fillStyle = `rgba(255,230,140,${S.pickFlash * 0.3})`; octx.fillRect(0, 0, W, H); }
+  if (S.state === 'dying') { octx.fillStyle = `rgba(60,0,0,${Math.min(0.65, S.deathT * 0.4)})`; octx.fillRect(0, 0, W, H); }
+  if (P && P.hp > 0 && P.hp < 25) {
+    const k = 0.25 + 0.15 * Math.sin(S.time * 6);
+    const g = octx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H); g.addColorStop(0, 'rgba(120,0,0,0)'); g.addColorStop(1, `rgba(140,0,0,${k})`);
+    octx.fillStyle = g; octx.fillRect(0, 0, W, H);
+  }
   if (S.automap) drawAutomap();
   drawHUD();
-}
-const lumTmp = [0, 0, 0];
-function lightLum(x, y) {
-  // cheap: sample baked lightmap directly
-  const lw = LV.lw; if (!LV.lm) return 0.5;
-  const i = (Math.round(y * 4) * lw + Math.round(x * 4)) * 3;
-  return (LV.lm[i] + LV.lm[i + 1] + LV.lm[i + 2]) / 3;
 }
 
 // ================================================================= HUD
 const hudCache = {};
 function setHud(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
-const faceCtx = $('face').getContext('2d');
+const faceCtx = $('face').getContext('2d'); faceCtx.setTransform(2, 0, 0, 2, 0, 0);
 function drawHUD() {
   setHud('hud-level', LV.def.deck);
   setHud('hud-score', String(P.score).padStart(6, '0'));
@@ -1013,13 +995,12 @@ $('btn-quit').addEventListener('click', () => { location.href = location.pathnam
 $('opt-sens').addEventListener('input', e => { S.sens = 0.0008 + e.target.value / 100 * 0.004; saveSettings(); });
 $('opt-vol').addEventListener('input', e => { Sound.setVolume(e.target.value / 100); saveSettings(); });
 $('opt-music').addEventListener('change', e => { Sound.setMusic(e.target.checked); saveSettings(); });
-$('opt-voice').addEventListener('change', e => { Sound.setVoice(e.target.checked); saveSettings(); });
-function saveSettings() { try { localStorage.setItem('halcyon.settings', JSON.stringify({ sens: $('opt-sens').value, vol: $('opt-vol').value, music: $('opt-music').checked, voice: $('opt-voice').checked })); } catch (e) { } }
+function saveSettings() { try { localStorage.setItem('halcyon.settings', JSON.stringify({ sens: $('opt-sens').value, vol: $('opt-vol').value, music: $('opt-music').checked })); } catch (e) { } }
 function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem('halcyon.settings') || 'null'); if (!s) return;
-    $('opt-sens').value = s.sens; $('opt-vol').value = s.vol; $('opt-music').checked = s.music; $('opt-voice').checked = s.voice;
-    S.sens = 0.0008 + s.sens / 100 * 0.004; Sound.setVolume(s.vol / 100); Sound.setMusic(s.music); Sound.setVoice(s.voice);
+    $('opt-sens').value = s.sens; $('opt-vol').value = s.vol; $('opt-music').checked = s.music;
+    S.sens = 0.0008 + s.sens / 100 * 0.004; Sound.setVolume(s.vol / 100); Sound.setMusic(s.music);
   } catch (e) { }
 }
 
@@ -1055,4 +1036,4 @@ function boot() {
   requestAnimationFrame(frame);
   window.__S = S;
 }
-boot();
+if (window.Engine) boot(); else window.addEventListener('engine-ready', boot, { once: true });

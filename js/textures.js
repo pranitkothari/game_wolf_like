@@ -49,8 +49,14 @@ function bevel(c, x, y, w, h, base, d = 1) {
   c.fillStyle = 'rgba(255,255,255,0.16)'; c.fillRect(x, y, w, d); c.fillRect(x, y, d, h);
   c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(x, y + h - d, w, d); c.fillRect(x + w - d, y, d, h);
 }
-function rivet(c, x, y) { c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(x, y, 2, 2); c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(x, y, 1, 1); }
+function rivet(c, x, y) {
+  c.fillStyle = 'rgba(0,0,0,0.45)'; c.beginPath(); c.arc(x + 1.2, y + 1.2, 1.15, 0, 7); c.fill();
+  const g = c.createRadialGradient(x + 0.6, y + 0.6, 0.1, x + 1, y + 1, 1.1);
+  g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(0.5, 'rgba(170,180,190,0.6)'); g.addColorStop(1, 'rgba(40,40,50,0.6)');
+  c.fillStyle = g; c.beginPath(); c.arc(x + 1, y + 1, 1, 0, 7); c.fill();
+}
 function grain(c, w, h, amt, R) {
+  w = c.canvas.width; h = c.canvas.height;
   const id = c.getImageData(0, 0, w, h), d = id.data;
   for (let i = 0; i < d.length; i += 4) { if (d[i + 3] === 0) continue; const n = (R() - 0.5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
   c.putImageData(id, 0, 0);

@@ -13,7 +13,7 @@
 <div id="wrap">
   <div id="viewport">
     <canvas id="view"></canvas>
-    <div id="scan"></div>
+    <canvas id="overlay"></canvas>
     <div id="crosshair"></div>
     <canvas id="automap" class="hidden"></canvas>
     <div id="dialog"><div id="dlg-spk"></div><div id="dlg-txt"></div></div>
@@ -24,7 +24,7 @@
     <div class="box"><label>DECK</label><span id="hud-level">1</span></div>
     <div class="box wide"><label>SCORE</label><span id="hud-score">000000</span></div>
     <div class="box" id="hud-hp-box"><label>HEALTH</label><span id="hud-hp">100%</span></div>
-    <div class="face"><canvas id="face" width="48" height="48"></canvas></div>
+    <div class="face"><canvas id="face" width="96" height="96"></canvas></div>
     <div class="box"><label>CELLS</label><span id="hud-ammo">30</span></div>
     <div class="box keys"><label>KEYS</label><div><i id="key-red"></i><i id="key-blue"></i></div></div>
     <div class="box wide"><label id="hud-weapon">PULSE PISTOL</label>
@@ -56,7 +56,6 @@
       <label>Mouse sensitivity <input id="opt-sens" type="range" min="0" max="100" value="35"></label>
       <label>Volume <input id="opt-vol" type="range" min="0" max="100" value="80"></label>
       <label class="chk"><input id="opt-music" type="checkbox" checked> Music</label>
-      <label class="chk"><input id="opt-voice" type="checkbox" checked> WARDEN voice (speech synthesis)</label>
       <div class="menu"><button id="btn-resume">RESUME</button><button id="btn-quit">QUIT TO TITLE</button></div>
     </div>
   </div>
@@ -64,7 +63,8 @@
 <script src="js/audio.js"></script>
 <script src="js/textures.js"></script>
 <script src="js/levels.js"></script>
-<script src="js/engine.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
 <script src="js/game.js"></script>
+<script type="module" src="js/engine3d.js"></script>
 </body>
 </html>
