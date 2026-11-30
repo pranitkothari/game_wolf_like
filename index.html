@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALCYON DEEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="viewport">
+    <canvas id="view"></canvas>
+    <div id="scan"></div>
+    <div id="crosshair"></div>
+    <canvas id="automap" class="hidden"></canvas>
+    <div id="dialog"><div id="dlg-spk"></div><div id="dlg-txt"></div></div>
+    <div id="msg"></div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="box"><label>DECK</label><span id="hud-level">1</span></div>
+    <div class="box wide"><label>SCORE</label><span id="hud-score">000000</span></div>
+    <div class="box" id="hud-hp-box"><label>HEALTH</label><span id="hud-hp">100%</span></div>
+    <div class="face"><canvas id="face" width="48" height="48"></canvas></div>
+    <div class="box"><label>CELLS</label><span id="hud-ammo">30</span></div>
+    <div class="box keys"><label>KEYS</label><div><i id="key-red"></i><i id="key-blue"></i></div></div>
+    <div class="box wide"><label id="hud-weapon">PULSE PISTOL</label>
+      <div class="slots"><b id="slot1" class="slot">1</b><b id="slot2" class="slot">2</b><b id="slot3" class="slot">3</b></div></div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="title-inner">
+      <div class="pre">A SALVAGE OPERATION GONE WRONG</div>
+      <h1 data-text="HALCYON DEEP">HALCYON DEEP</h1>
+      <div class="menu">
+        <button id="btn-new">NEW GAME</button>
+        <button id="btn-continue" class="hidden">CONTINUE</button>
+      </div>
+      <div class="controls">
+        <div><kbd>W A S D</kbd> move</div><div><kbd>MOUSE</kbd> aim</div><div><kbd>CLICK</kbd> fire</div>
+        <div><kbd>E</kbd> / <kbd>SPACE</kbd> use · open · push walls</div><div><kbd>1 2 3</kbd> / wheel weapons</div>
+        <div><kbd>SHIFT</kbd> run</div><div><kbd>TAB</kbd> map</div><div><kbd>ESC</kbd> pause</div>
+      </div>
+      <div class="hint">Tip: some walls are not what they seem. Press <kbd>E</kbd> on suspicious panels.</div>
+    </div>
+  </div>
+
+  <div id="card" class="screen hidden"><div id="card-body"></div></div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <label>Mouse sensitivity <input id="opt-sens" type="range" min="0" max="100" value="35"></label>
+      <label>Volume <input id="opt-vol" type="range" min="0" max="100" value="80"></label>
+      <label class="chk"><input id="opt-music" type="checkbox" checked> Music</label>
+      <label class="chk"><input id="opt-voice" type="checkbox" checked> WARDEN voice (speech synthesis)</label>
+      <div class="menu"><button id="btn-resume">RESUME</button><button id="btn-quit">QUIT TO TITLE</button></div>
+    </div>
+  </div>
+</div>
+<script src="js/audio.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
