@@ -621,7 +621,8 @@ function buildViewModels() {
   const r = new THREE.Group(); r.add(rifleModel());
   hand(r, [0, -0.1, -0.04], [0.3, 0, 0]);
   hand(r, [-0.02, -0.055, -0.42], [0.1, 0.2, -0.3]);
-  r.userData = { base: [0.13, -0.15, -0.3], tip: [0, 0.01, -0.75], flashCol: 0x9fffd0, ry: 0.06 };
+  r.scale.setScalar(0.8);
+  r.userData = { base: [0.14, -0.16, -0.36], tip: [0, 0.01, -0.75], flashCol: 0x9fffd0, ry: 0.05 };
   // wrench
   const w = new THREE.Group();
   const chrome = std(0xd8dde4, 0.15, 1.0);
