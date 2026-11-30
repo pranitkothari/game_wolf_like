@@ -140,8 +140,8 @@ const circuitWall = (c, e, R) => {
 };
 
 const pipesWall = (c, e, R) => {
-  c.fillStyle = '#262a2e'; c.fillRect(0, 0, 64, 64);
-  c.fillStyle = '#1b1e21'; for (let x = 0; x < 64; x += 16) c.fillRect(x, 0, 1, 64);
+  c.fillStyle = '#6a737c'; c.fillRect(0, 0, 64, 64);
+  c.fillStyle = '#4e565e'; for (let x = 0; x < 64; x += 16) c.fillRect(x, 0, 1, 64);
   const pipe = (y, r, col) => {
     const g = c.createLinearGradient(0, y - r, 0, y + r);
     g.addColorStop(0, shade(col, -60)); g.addColorStop(0.35, shade(col, 50)); g.addColorStop(0.6, col); g.addColorStop(1, shade(col, -80));
@@ -237,8 +237,8 @@ const infestedWall = (base) => (c, e, R) => {
 };
 
 const terminalWall = (c, e, R) => {
-  c.fillStyle = '#3a414c'; c.fillRect(0, 0, 64, 64);
-  bevel(c, 0, 0, 64, 64, '#3a414c', 2);
+  c.fillStyle = '#8a94a4'; c.fillRect(0, 0, 64, 64);
+  bevel(c, 0, 0, 64, 64, '#8a94a4', 2);
   c.fillStyle = '#15191e'; c.fillRect(5, 5, 54, 38);
   c.fillStyle = '#041a0c'; c.fillRect(8, 8, 48, 32);
   e.fillStyle = 'rgba(255,255,255,0.3)'; e.fillRect(8, 8, 48, 32);
@@ -252,7 +252,7 @@ const terminalWall = (c, e, R) => {
 };
 
 const exitWall = (c, e, R) => {
-  c.fillStyle = '#2b2f36'; c.fillRect(0, 0, 64, 64);
+  c.fillStyle = '#7a828e'; c.fillRect(0, 0, 64, 64);
   c.save(); c.beginPath(); c.rect(0, 0, 64, 64); c.clip();
   c.fillStyle = '#e8b81a'; c.fillRect(0, 0, 64, 6); c.fillRect(0, 58, 64, 6);
   c.fillStyle = '#111'; for (let x = -8; x < 72; x += 8) { c.beginPath(); c.moveTo(x, 6); c.lineTo(x + 4, 6); c.lineTo(x + 10, 0); c.lineTo(x + 6, 0); c.fill(); c.beginPath(); c.moveTo(x, 64); c.lineTo(x + 4, 64); c.lineTo(x + 10, 58); c.lineTo(x + 6, 58); c.fill(); }
@@ -285,8 +285,8 @@ const doorTex = (stripe) => (c, e, R) => {
 };
 
 const jambWall = (c, e, R) => {
-  c.fillStyle = '#3b4049'; c.fillRect(0, 0, 64, 64);
-  bevel(c, 0, 0, 64, 64, '#3b4049', 2);
+  c.fillStyle = '#8a92a0'; c.fillRect(0, 0, 64, 64);
+  bevel(c, 0, 0, 64, 64, '#8a92a0', 2);
   c.save(); c.beginPath(); c.rect(20, 0, 24, 64); c.clip();
   c.fillStyle = '#e8b81a'; c.fillRect(20, 0, 24, 64);
   c.fillStyle = '#111'; for (let y = -24; y < 90; y += 12) { c.beginPath(); c.moveTo(20, y); c.lineTo(44, y + 24); c.lineTo(44, y + 30); c.lineTo(20, y + 6); c.fill(); }
@@ -296,11 +296,11 @@ const jambWall = (c, e, R) => {
 };
 
 const coreWall = (c, e, R) => {
-  c.fillStyle = '#1c1024'; c.fillRect(0, 0, 64, 64);
-  c.strokeStyle = '#3a2448'; c.lineWidth = 1;
+  c.fillStyle = '#4a3460'; c.fillRect(0, 0, 64, 64);
+  c.strokeStyle = '#7a5a98'; c.lineWidth = 1;
   const hx = (x, y, r) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); };
   for (let y = 0; y < 72; y += 14) for (let x = 0; x < 72; x += 24) {
-    for (const ox of [0, 12]) { hx(x + ox, y + (ox ? 7 : 0), 7); c.fillStyle = shade('#2a1836', R() * 14 - 7); c.fill(); c.stroke(); }
+    for (const ox of [0, 12]) { hx(x + ox, y + (ox ? 7 : 0), 7); c.fillStyle = shade('#6a4a86', R() * 14 - 7); c.fill(); c.stroke(); }
   }
   c.strokeStyle = '#ff2a4a'; c.lineWidth = 1.5; e.strokeStyle = '#fff'; e.lineWidth = 2;
   for (let i = 0; i < 4; i++) {
@@ -314,13 +314,13 @@ const coreWall = (c, e, R) => {
 
 // ============================================================ FLATS
 const floorGrate = (c, e, R) => {
-  c.fillStyle = '#2a2f37'; c.fillRect(0, 0, 64, 64);
+  c.fillStyle = '#6a7480'; c.fillRect(0, 0, 64, 64);
   for (let y = 0; y < 64; y += 8) for (let x = 0; x < 64; x += 8) {
-    c.fillStyle = '#12151a'; c.fillRect(x + 2, y + 2, 5, 5);
+    c.fillStyle = '#3c444e'; c.fillRect(x + 2, y + 2, 5, 5);
     c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(x + 1, y + 1, 6, 1);
   }
-  c.fillStyle = '#1a1d22'; c.fillRect(0, 0, 64, 1); c.fillRect(0, 0, 1, 64);
-  c.fillStyle = '#3a414c'; c.fillRect(0, 31, 64, 2); c.fillRect(31, 0, 2, 64);
+  c.fillStyle = '#4a525c'; c.fillRect(0, 0, 64, 1); c.fillRect(0, 0, 1, 64);
+  c.fillStyle = '#8a94a2'; c.fillRect(0, 31, 64, 2); c.fillRect(31, 0, 2, 64);
   grain(c, 64, 64, 12, R);
 };
 const floorTile = (base) => (c, e, R) => {
@@ -342,12 +342,12 @@ const floorOrganic = (c, e, R) => {
   for (let i = 0; i < 4; i++) glow(c, e, R() * 64, R() * 64, 1.5, 'rgba(150,255,80,0.9)', 0.8);
 };
 const floorHex = (c, e, R) => {
-  c.fillStyle = '#140c1a'; c.fillRect(0, 0, 64, 64);
+  c.fillStyle = '#3a2c48'; c.fillRect(0, 0, 64, 64);
   const hx = (x, y, r) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); };
   for (let y = 0; y <= 64; y += 16) for (let x = 0; x <= 64; x += 18.5) {
     const ox = (y / 16) % 2 ? 9.25 : 0;
-    hx(x + ox, y, 9); c.fillStyle = shade('#2a1a34', R() * 10 - 5); c.fill();
-    c.strokeStyle = '#0a060c'; c.lineWidth = 1.5; c.stroke();
+    hx(x + ox, y, 9); c.fillStyle = shade('#6a5684', R() * 10 - 5); c.fill();
+    c.strokeStyle = '#2a2036'; c.lineWidth = 1.5; c.stroke();
   }
   c.strokeStyle = 'rgba(255,40,80,0.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 32); c.lineTo(64, 32); c.stroke();
   e.fillStyle = 'rgba(255,255,255,0.6)'; e.fillRect(0, 31, 64, 2);
@@ -364,9 +364,9 @@ const ceilPanel = (base) => (c, e, R) => {
   grain(c, 64, 64, 8, R);
 };
 const ceilDark = (c, e, R) => {
-  c.fillStyle = '#181b20'; c.fillRect(0, 0, 64, 64);
-  for (const y of [10, 30, 50]) { const g = c.createLinearGradient(0, y - 4, 0, y + 4); g.addColorStop(0, '#111'); g.addColorStop(0.4, '#4a4f58'); g.addColorStop(1, '#0d0d0f'); c.fillStyle = g; c.fillRect(0, y - 4, 64, 8); }
-  c.fillStyle = '#0d0f12'; c.fillRect(0, 0, 3, 64);
+  c.fillStyle = '#6a7078'; c.fillRect(0, 0, 64, 64);
+  for (const y of [10, 30, 50]) { const g = c.createLinearGradient(0, y - 4, 0, y + 4); g.addColorStop(0, '#3a3e44'); g.addColorStop(0.4, '#b0b6c0'); g.addColorStop(1, '#30343a'); c.fillStyle = g; c.fillRect(0, y - 4, 64, 8); }
+  c.fillStyle = '#4a4e56'; c.fillRect(0, 0, 3, 64);
   emRect(c, e, 40, 18, 3, 3, '#ff4d4d', 1);
   emRect(c, e, 6, 39, 18, 2, '#9ad0ff', 0.7);
   grain(c, 64, 64, 8, R);
@@ -824,15 +824,15 @@ function drawWrench(c, pose) {
 const TEX = { walls: [], floors: {}, ceils: {}, spr: {}, view: {} };
 function buildTextures() {
   const W = TEX.walls;
-  W[1] = makeTex(11, steelWall('#56606e'));
-  W[2] = makeTex(12, neonWall('#2a3140', 'rgb(60,220,255)'));
+  W[1] = makeTex(11, steelWall('#a9b6c6'));
+  W[2] = makeTex(12, neonWall('#7a88a2', 'rgb(60,220,255)'));
   W[3] = makeTex(13, circuitWall);
   W[4] = makeTex(14, pipesWall);
   W[5] = makeTex(15, windowWall);
-  W[6] = makeTex(16, warnWall('#5a3a3a'));
+  W[6] = makeTex(16, warnWall('#a8786a'));
   W[7] = makeTex(17, serverWall);
   W[8] = makeTex(18, labWall);
-  W[9] = makeTex(19, infestedWall('#46524a'));
+  W[9] = makeTex(19, infestedWall('#8aa08c'));
   W[10] = makeTex(20, terminalWall);
   W[11] = makeTex(21, exitWall);
   W[12] = makeTex(22, doorTex('rgb(220,240,255)'));
@@ -840,9 +840,9 @@ function buildTextures() {
   W[14] = makeTex(24, doorTex('rgb(60,140,255)'));
   W[15] = makeTex(25, jambWall);
   W[16] = makeTex(26, coreWall);
-  W[17] = makeTex(27, steelWall('#4a5a4c'));
-  W[18] = makeTex(28, steelWall('#5e4646'));
-  W[19] = makeTex(29, steelWall('#4c4258'));
+  W[17] = makeTex(27, steelWall('#a4c0a0'));
+  W[18] = makeTex(28, steelWall('#cdb08a'));
+  W[19] = makeTex(29, steelWall('#a896c2'));
   // seamed variants for secret push-walls (id + 32): a faint darker outline
   for (let i = 1; i < 32; i++) {
     if (!W[i]) continue;
@@ -857,12 +857,12 @@ function buildTextures() {
     W[i + 32] = { w: 64, h: 64, data: d, em: s.em };
   }
   TEX.floors.grate = makeTex(40, floorGrate);
-  TEX.floors.tile = makeTex(41, floorTile('#3a3436'));
+  TEX.floors.tile = makeTex(41, floorTile('#a39c92'));
   TEX.floors.organic = makeTex(42, floorOrganic);
   TEX.floors.hex = makeTex(43, floorHex);
-  TEX.ceils.panel = makeTex(44, ceilPanel('#3a404a'));
+  TEX.ceils.panel = makeTex(44, ceilPanel('#bcc4ce'));
   TEX.ceils.dark = makeTex(45, ceilDark);
-  TEX.ceils.red = makeTex(46, ceilPanel('#4a3434'));
+  TEX.ceils.red = makeTex(46, ceilPanel('#ccb0a0'));
 
   const frames = (n, fn, seed) => Array.from({ length: n }, (_, f) => makeTex(seed + f, (c, e, R) => fn(c, e, R, f), true));
   TEX.spr.drone = frames(7, drawDrone, 100);

@@ -16,7 +16,7 @@ const LEVELS = [
   {
     name: 'DOCKING RING', deck: 'DECK 1',
     base: 1, floor: 'grate', ceil: 'panel', music: 0, par: 150,
-    ambient: [0.30, 0.33, 0.42], fog: [6, 10, 22], fogDensity: 0.10,
+    ambient: [0.70, 0.76, 0.86], fog: [120, 142, 172], fogDensity: 0.055,
     startAngle: -Math.PI / 2,
     card: ['Halcyon Deep, an orbital research lab.', 'Silent for nine days.', 'You are ROOK, a salvage tech. The pay is good.', 'The pay is always good when nobody comes back.'],
     map: [
@@ -64,7 +64,7 @@ const LEVELS = [
   {
     name: 'HYDROPONICS BAY', deck: 'DECK 2',
     base: 17, floor: 'organic', ceil: 'dark', music: 1, par: 200,
-    ambient: [0.22, 0.30, 0.22], fog: [5, 14, 7], fogDensity: 0.11,
+    ambient: [0.78, 0.92, 0.74], fog: [140, 180, 130], fogDensity: 0.055,
     startAngle: -Math.PI / 2,
     card: ['Deck 2: Hydroponics.', 'It fed three hundred people.', 'Something else is feeding there now.'],
     map: [
@@ -117,7 +117,7 @@ const LEVELS = [
   {
     name: 'SECURITY CORE', deck: 'DECK 3',
     base: 18, floor: 'tile', ceil: 'red', music: 2, par: 240,
-    ambient: [0.34, 0.22, 0.22], fog: [16, 4, 6], fogDensity: 0.10, pulse: [0.18, 0.0, 0.0, 2.2],
+    ambient: [0.95, 0.82, 0.68], fog: [190, 145, 105], fogDensity: 0.05, pulse: [0.12, 0.02, 0.0, 2.2],
     startAngle: 0,
     card: ['Deck 3: Security.', "WARDEN's sentries never sleep, never miss,", 'and never accept bribes. Rook checked.'],
     map: [
@@ -171,7 +171,7 @@ const LEVELS = [
   {
     name: 'THE CORE', deck: 'REACTOR',
     base: 19, floor: 'hex', ceil: 'dark', music: 3, par: 180, boss: true,
-    ambient: [0.26, 0.17, 0.30], fog: [12, 3, 16], fogDensity: 0.085, pulse: [0.12, 0.0, 0.05, 1.4],
+    ambient: [0.78, 0.62, 0.90], fog: [120, 80, 150], fogDensity: 0.055, pulse: [0.12, 0.0, 0.06, 1.4],
     startAngle: -Math.PI / 2,
     card: ['The reactor chamber.', 'WARDEN lives here.', 'Time to pull the plug.'],
     map: [

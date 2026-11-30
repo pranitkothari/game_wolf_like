@@ -21,7 +21,7 @@ const EDEF = {
 const ENEMY_CHAR = { d: 'drone', m: 'mutant', s: 'sentry', Z: 'boss' };
 const ITEM_CHAR = { h: 'medkit', a: 'ammo', r: 'keyRed', u: 'keyBlue', g: 'rifle', k: 'crystal', '^': 'overcharge', L: 'datapad' };
 const DECOR_CHAR = {
-  l: { spr: 'lamp', light: [1, 0.92, 0.78, 5.5, 1.05] },
+  l: { spr: 'lamp', light: [1, 0.92, 0.78, 5, 0.5] },
   o: { spr: 'cryo', block: true, light: [0.3, 0.85, 1.1, 3.4, 0.9] },
   p: { spr: 'plant', block: true, light: [0.45, 1, 0.35, 2.8, 0.75] },
   c: { spr: 'crate', block: true },

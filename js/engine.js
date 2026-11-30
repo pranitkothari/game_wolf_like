@@ -54,7 +54,7 @@ const Engine = (() => {
         lm[o] += li.r * k; lm[o + 1] += li.g * k; lm[o + 2] += li.b * k;
       }
     }
-    for (let i = 0; i < lm.length; i++) if (lm[i] > 1.9) lm[i] = 1.9;
+    for (let i = 0; i < lm.length; i++) if (lm[i] > 1.45) lm[i] = 1.45;
     L.lm = lm; L.lw = lw; L.lh = lh;
   }
 
