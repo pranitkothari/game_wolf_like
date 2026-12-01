@@ -39,6 +39,6 @@ Then open http://localhost:8000. A server is required because the renderer is an
 - Short radio and AI dialog
 - End-of-deck stats (kills, secrets, crystals, par time), automap, saved progress (CONTINUE)
 
-Debug URL params: `?level=1..4` jumps to a deck, `?god=1` makes you invulnerable.
+Shortcuts: the title screen has JUMP TO LEVEL 1 to 4 buttons (levels 2 to 4 start with the plasma rifle and 60 cells). In game, pressing **A** sets health to 999% and cells to 999. Debug URL params: `?level=1..4` jumps to a deck, `?god=1` makes you invulnerable.
 
 `node tools/validate-maps.js` checks every map for layout errors and reachability.

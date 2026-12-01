@@ -954,6 +954,7 @@ window.addEventListener('keydown', e => {
   S.keys[e.code] = true;
   if (S.state === 'playing') {
     if (e.code === 'KeyE' || e.code === 'Space') use();
+    if (e.code === 'KeyA' && !e.repeat) { P.hp = 999; P.ammo = 999; Sound.play('overcharge'); showMsg('CHEAT: 999% HEALTH, 999 CELLS', '#ffd84a'); }
     if (e.code === 'Digit1') switchWeapon('wrench');
     if (e.code === 'Digit2') switchWeapon('pistol');
     if (e.code === 'Digit3') switchWeapon('rifle');
@@ -1004,15 +1005,21 @@ function loadSettings() {
   } catch (e) { }
 }
 
-function startGame(fromSave) {
+function startGame(fromSave, jumpTo) {
   Sound.init();
   let idx = 0, snap = null;
   if (fromSave) { try { const s = JSON.parse(localStorage.getItem('halcyon.save')); idx = s.level; snap = s.snap; } catch (e) { } }
   const dbg = parseInt(PARAMS.get('level'), 10); if (dbg >= 1 && dbg <= LEVELS.length) idx = dbg - 1;
+  if (jumpTo !== undefined) {
+    idx = jumpTo; snap = null;
+    // jumping past level 1: hand over the loadout a player would have earned
+    if (idx > 0) snap = { hp: 100, ammo: 60, weapons: { wrench: true, pistol: true, rifle: true }, weapon: 'rifle', score: 0 };
+  }
   loadLevel(idx, snap);
   showCard('intro');
 }
 $('btn-new').addEventListener('click', () => startGame(false));
+document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => startGame(false, +b.dataset.jump)));
 $('btn-continue').addEventListener('click', () => startGame(true));
 
 // ================================================================= BOOT
