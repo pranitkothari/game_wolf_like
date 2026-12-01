@@ -654,7 +654,7 @@ function updatePlayer(dt) {
   P.a += S.mouseDX * S.sens + turnKeys * 2.7 * dt;
   S.mouseDX = 0;
   const fwd = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
-  const str = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0);
+  const str = (k.KeyD || k.KeyC ? 1 : 0) - (k.KeyA || k.KeyZ ? 1 : 0);
   const run = k.ShiftLeft || k.ShiftRight;
   const speed = run ? 5.4 : 3.6;
   const ca = Math.cos(P.a), sa = Math.sin(P.a);
@@ -677,7 +677,7 @@ function updatePlayer(dt) {
   S.wcool -= dt; S.wanim += dt;
   if (S.pendingMelee !== undefined && S.pendingMelee > 0) { S.pendingMelee -= dt; if (S.pendingMelee <= 0) resolveShot(P.a, WEAP.wrench, 1.5, 0.35); }
   if (S.wswitch) { S.wswitch.t += dt; if (S.wswitch.t >= 0.16 && P.weapon !== S.wswitch.to) { P.weapon = S.wswitch.to; } if (S.wswitch.t >= 0.32) S.wswitch = null; }
-  if (S.firing || k.ControlLeft || k.ControlRight) tryFire();
+  if (S.firing || k.KeyX || k.ControlLeft || k.ControlRight) tryFire();
 
   // pickups & triggers
   for (const e of S.entities) if (e.kind === 'item' && !e.dead && Math.hypot(e.x - P.x, e.y - P.y) < 0.55) { if (tryPickup(e)) e.dead = true; }

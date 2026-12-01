@@ -21,8 +21,9 @@ Then open http://localhost:8000. A server is required because the renderer is an
 | Key | Action |
 | --- | --- |
 | W A S D / arrows | move (arrows turn) |
+| Z / C | strafe left / right (for arrow-key players) |
 | Mouse | aim (click the view to capture the mouse) |
-| Left click / Ctrl | fire |
+| Left click / X / Ctrl | fire |
 | E / Space | use: open doors, push secret walls, read terminals, ride the lift |
 | 1 2 3 / wheel | wrench, pulse pistol, plasma rifle |
 | Shift | run |
